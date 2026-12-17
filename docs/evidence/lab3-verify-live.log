@@ -1,0 +1,7 @@
+  [PASS] TC3.1  ( 2/ 2 pts |   308ms) Terraform files present & pass strict HCL formatting check
+  [PASS] TC3.2  ( 2/ 2 pts |   303ms) Zero hardcoded secrets/keys & state excluded via .gitignore
+  [PASS] TC3.3  ( 3/ 3 pts |  1227ms) Terraform init & validate pass with 0 errors
+  [PASS] TC3.4  ( 3/ 3 pts |   306ms) HCL defines provider, compute/container, network, tags & out
+  [PASS] TC3.5  ( 3/ 3 pts |  3935ms) Idempotency check: terraform plan returns exit code 0
+  [PASS] TC3.6  ( 2/ 2 pts |   764ms) State tracks live resources (or verified clean destroy log)
+  Score  : 15 / 15 points (100%)

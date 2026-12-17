@@ -1,0 +1,38 @@
+$ helm install ssed-release ./helm/ssed-makeup -n ssed-helm --create-namespace --set image.tag=1.0.0 --wait
+NAME: ssed-release
+LAST DEPLOYED: Thu Dec 17 14:38:30 2026
+NAMESPACE: ssed-helm
+STATUS: deployed
+localhost:5000/ssed-frontend:1.0.0
+REVISION	UPDATED                 	STATUS  	CHART            	APP VERSION	DESCRIPTION     
+1       	Thu Dec 17 14:38:30 2026	deployed	ssed-makeup-0.1.0	1.0.0      	Install complete
+
+$ helm upgrade ssed-release ./helm/ssed-makeup -n ssed-helm --set image.tag=2.0.0 --wait
+Release "ssed-release" has been upgraded. Happy Helming!
+NAME: ssed-release
+LAST DEPLOYED: Thu Dec 17 14:38:43 2026
+NAMESPACE: ssed-helm
+localhost:5000/ssed-frontend:2.0.0
+REVISION	UPDATED                 	STATUS    	CHART            	APP VERSION	DESCRIPTION     
+1       	Thu Dec 17 14:38:30 2026	superseded	ssed-makeup-0.1.0	1.0.0      	Install complete
+2       	Thu Dec 17 14:38:43 2026	deployed  	ssed-makeup-0.1.0	1.0.0      	Upgrade complete
+
+# v2.0.0 "defect" found -> rollback to revision 1
+$ helm rollback ssed-release 1 -n ssed-helm --wait
+Rollback was a success! Happy Helming!
+localhost:5000/ssed-frontend:1.0.0
+REVISION	UPDATED                 	STATUS    	CHART            	APP VERSION	DESCRIPTION     
+1       	Thu Dec 17 14:38:30 2026	superseded	ssed-makeup-0.1.0	1.0.0      	Install complete
+2       	Thu Dec 17 14:38:43 2026	superseded	ssed-makeup-0.1.0	1.0.0      	Upgrade complete
+3       	Thu Dec 17 14:38:52 2026	deployed  	ssed-makeup-0.1.0	1.0.0      	Rollback to 1   
+
+$ helm uninstall ssed-release -n ssed-helm --wait
+release "ssed-release" uninstalled
+$ kubectl get deploy,svc,pods -n ssed-helm
+NAME                                                     READY   STATUS        RESTARTS   AGE
+pod/ssed-release-ssed-makeup-backend-859f5c47c8-l52qx    0/1     Completed     0          15s
+pod/ssed-release-ssed-makeup-frontend-7b9554b895-b7655   1/1     Terminating   0          13s
+pod/ssed-release-ssed-makeup-frontend-7b9554b895-cr5d2   0/1     Completed     0          14s
+pod/ssed-release-ssed-makeup-frontend-7b9554b895-w92kq   1/1     Terminating   0          12s
+pod/ssed-release-ssed-makeup-postgres-84bbfd98fb-xv7pj   1/1     Terminating   0          37s
+pod/ssed-release-ssed-makeup-redis-6bb84d45fb-7qbln      0/1     Completed     0          37s

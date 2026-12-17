@@ -1,0 +1,48 @@
+{
+  "status": "success",
+  "data": {
+    "alerts": [
+      {
+        "labels": {
+          "alertname": "TaskFlowBackendDown",
+          "instance": "backend:3000",
+          "job": "taskflow-backend",
+          "service": "taskflow-api",
+          "severity": "critical"
+        },
+        "annotations": {
+          "description": "Prometheus cannot scrape backend:3000 for more than 30s.",
+          "summary": "TaskFlow backend is down"
+        },
+        "state": "firing",
+        "activeAt": "2026-12-17T09:00:37.333945505Z",
+        "value": "0e+00"
+      },
+      {
+        "labels": {
+          "alertname": "TaskFlowHighLatency",
+          "severity": "warning"
+        },
+        "annotations": {
+          "description": "p95 request duration is 2.421s.",
+          "summary": "TaskFlow p95 response time above 500ms"
+        },
+        "state": "firing",
+        "activeAt": "2026-12-17T08:59:12.980709643Z",
+        "value": "2.421153846153846e+00"
+      },
+      {
+        "labels": {
+          "alertname": "TaskFlowSlowAverageResponse",
+          "severity": "info"
+        },
+        "annotations": {
+          "summary": "TaskFlow average response time above 250ms"
+        },
+        "state": "firing",
+        "activeAt": "2026-12-17T08:59:22.980709643Z",
+        "value": "1.9537588977804974e+00"
+      }
+    ]
+  }
+}

@@ -7,3 +7,11 @@ dist/
 crash.log
 report.json
 junit.xml
+
+# Local VM (Vagrant/VirtualBox) state
+vm/.vagrant/
+vm/*.log
+vm/console.png
+# Terraform saved plans
+*.tfplan
+tfplan

@@ -1,0 +1,32 @@
+{
+  "status": "success",
+  "data": {
+    "alerts": [
+      {
+        "labels": {
+          "alertname": "TaskFlowHighLatency",
+          "severity": "warning"
+        },
+        "annotations": {
+          "description": "p95 request duration is 2.455s.",
+          "summary": "TaskFlow p95 response time above 500ms"
+        },
+        "state": "firing",
+        "activeAt": "2026-12-17T08:59:12.980709643Z",
+        "value": "2.4553191489361703e+00"
+      },
+      {
+        "labels": {
+          "alertname": "TaskFlowSlowAverageResponse",
+          "severity": "info"
+        },
+        "annotations": {
+          "summary": "TaskFlow average response time above 250ms"
+        },
+        "state": "pending",
+        "activeAt": "2026-12-17T08:59:22.980709643Z",
+        "value": "1.9659621314986075e+00"
+      }
+    ]
+  }
+}

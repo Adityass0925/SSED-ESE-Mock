@@ -1,0 +1,70 @@
+# Lab 1 - TaskFlow on a user-defined bridge network behind Nginx
+# Usage: cp .env.example .env && docker compose up -d --build
+name: ssed-ese-mock
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backend/db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks: [app-net]          # no ports: -> internal only
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks: [app-net]          # no ports: -> internal only
+
+  backend:
+    build: ./backend
+    image: localhost:5000/ssed-backend:${APP_VERSION:-1.0.0}
+    restart: unless-stopped
+    env_file: .env               # DATABASE_URL / REDIS_URL point at postgres / redis
+    expose:
+      - "3000"                   # documented only; NOT published to the host
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks: [app-net]
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        APP_VERSION: ${APP_VERSION:-1.0.0}
+    image: localhost:5000/ssed-frontend:${APP_VERSION:-1.0.0}
+    restart: unless-stopped
+    environment:
+      BACKEND_HOST: backend      # Docker DNS service name, never an IP
+      BACKEND_PORT: "3000"
+    ports:
+      - "80:80"                  # the ONLY host-published port (Nginx reverse proxy)
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks: [app-net]
+
+networks:
+  app-net:
+    name: app-net                # fixed name so the monitoring stack can join it
+    driver: bridge
+
+volumes:
+  pgdata:

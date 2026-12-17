@@ -3,6 +3,8 @@ import { createRoot } from 'react-dom/client';
 import './style.css';
 
 const API = '/api';
+const APP_VERSION = import.meta.env.VITE_APP_VERSION || '1.0.0';
+const IS_V2 = Number(APP_VERSION.split('.')[0]) >= 2;
 function App() {
   const [token, setToken] = useState(localStorage.getItem('token') || '');
   const [user, setUser] = useState(JSON.parse(localStorage.getItem('user') || 'null'));
@@ -73,7 +75,8 @@ function App() {
 
   if (!token) return <main className="auth-shell">
     <section className="auth-card">
-      <div className="brand-mark">T</div><p className="eyebrow">DOCKER HANDS-ON PROJECT</p>
+      <div className="brand-mark">T</div><p className="eyebrow">DOCKER HANDS-ON PROJECT <span className={IS_V2 ? 'version-badge v2' : 'version-badge'}>v{APP_VERSION}</span></p>
+      {IS_V2 && <p className="release-note">New in v{APP_VERSION}: refreshed look &amp; release badge</p>}
       <h1>TaskFlow</h1><p className="muted">A simple space to organize your work.</p>
       <form onSubmit={authenticate}>
         {mode === 'register' && <label>Name<input required value={auth.name} onChange={e => setAuth({ ...auth, name: e.target.value })} /></label>}
@@ -106,7 +109,7 @@ function App() {
       </article>)}</div>}
     </section>
     {message && <p className="notice">{message}</p>}
-    <footer>TaskFlow · React + Express + PostgreSQL + Redis</footer>
+    <footer>TaskFlow v{APP_VERSION} · React + Express + PostgreSQL + Redis</footer>
   </main>;
 }
 createRoot(document.getElementById('root')).render(<App />);

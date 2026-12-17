@@ -1,0 +1,8 @@
+TaskFlow {{ .Values.image.tag }} deployed as release "{{ .Release.Name }}" (revision {{ .Release.Revision }}) in namespace "{{ .Release.Namespace }}".
+
+Open the app:
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "ssed.fullname" . }}-frontend 8081:{{ .Values.service.port }}
+  then browse http://localhost:8081
+
+Release history:
+  helm history {{ .Release.Name }} -n {{ .Release.Namespace }}

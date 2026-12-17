@@ -1,0 +1,36 @@
+docker_image.frontend: Creating...
+docker_image.redis: Creating...
+docker_image.backend: Creating...
+docker_image.postgres: Creating...
+docker_network.app_net: Creating...
+random_password.db: Creating...
+random_password.jwt: Creating...
+random_password.jwt: Creation complete after 0s [id=none]
+random_password.db: Creation complete after 0s [id=none]
+docker_image.backend: Creation complete after 1s [id=sha256:7c41817f0291301753c3cf32cae1c59c2c552ef984809d9992b7fc8de11b1be7localhost:5000/ssed-backend:1.0.0]
+docker_image.frontend: Creation complete after 1s [id=sha256:c940f7cf5cba6dcce95e07f86121cc38f4b1862aef51de354aed438825dcad58localhost:5000/ssed-frontend:1.0.0]
+docker_image.redis: Creation complete after 1s [id=sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fberedis:7-alpine]
+docker_image.postgres: Creation complete after 1s [id=sha256:32d89e53fae4fdd5b1dfc4d5b3bab30ddc63bc11828467ac89f80e4fcb9ae585postgres:16-alpine]
+docker_network.app_net: Creation complete after 2s [id=dc868e4a045e6699b3153b1fbab40c2635a3f6ba2f1bea8fa884951fcbfcb347]
+docker_container.redis: Creating...
+docker_container.postgres: Creating...
+docker_container.postgres: Creation complete after 1s [id=3798a1e12cb5063c194c46deec5958a785c5f9c620ae1040fb2ccea481e988f8]
+docker_container.redis: Creation complete after 1s [id=10469ed1332798483096e1d5de578f5b6113c21c2bdc3b3ccf98a87fe68cc721]
+docker_container.backend: Creating...
+docker_container.backend: Creation complete after 0s [id=cc8228638464805a71336af76f516db3f9d7effb1c4d3074e2b93c3d54c9eb17]
+docker_container.frontend: Creating...
+docker_container.frontend: Creation complete after 1s [id=5e5a93d49ff80c7f5c471ecce59d4757648039656ad7db736249699d7a119502]
+
+Apply complete! Resources: 11 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+app_url = "http://localhost:8090"
+container_ids = {
+  "backend" = "cc8228638464805a71336af76f516db3f9d7effb1c4d3074e2b93c3d54c9eb17"
+  "frontend" = "5e5a93d49ff80c7f5c471ecce59d4757648039656ad7db736249699d7a119502"
+  "postgres" = "3798a1e12cb5063c194c46deec5958a785c5f9c620ae1040fb2ccea481e988f8"
+  "redis" = "10469ed1332798483096e1d5de578f5b6113c21c2bdc3b3ccf98a87fe68cc721"
+}
+health_endpoint = "http://localhost:8090/health"
+network_name = "tf-taskflow-net"

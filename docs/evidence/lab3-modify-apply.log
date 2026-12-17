@@ -1,0 +1,436 @@
+docker_image.postgres: Refreshing state... [id=sha256:32d89e53fae4fdd5b1dfc4d5b3bab30ddc63bc11828467ac89f80e4fcb9ae585postgres:16-alpine]
+docker_image.frontend: Refreshing state... [id=sha256:c940f7cf5cba6dcce95e07f86121cc38f4b1862aef51de354aed438825dcad58localhost:5000/ssed-frontend:1.0.0]
+random_password.db: Refreshing state... [id=none]
+random_password.jwt: Refreshing state... [id=none]
+docker_image.redis: Refreshing state... [id=sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fberedis:7-alpine]
+docker_image.backend: Refreshing state... [id=sha256:7c41817f0291301753c3cf32cae1c59c2c552ef984809d9992b7fc8de11b1be7localhost:5000/ssed-backend:1.0.0]
+docker_network.app_net: Refreshing state... [id=dc868e4a045e6699b3153b1fbab40c2635a3f6ba2f1bea8fa884951fcbfcb347]
+docker_container.redis: Refreshing state... [id=10469ed1332798483096e1d5de578f5b6113c21c2bdc3b3ccf98a87fe68cc721]
+docker_container.postgres: Refreshing state... [id=3798a1e12cb5063c194c46deec5958a785c5f9c620ae1040fb2ccea481e988f8]
+docker_container.backend: Refreshing state... [id=cc8228638464805a71336af76f516db3f9d7effb1c4d3074e2b93c3d54c9eb17]
+docker_container.frontend: Refreshing state... [id=5e5a93d49ff80c7f5c471ecce59d4757648039656ad7db736249699d7a119502]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+-/+ destroy and then create replacement
+
+Terraform will perform the following actions:
+
+  # docker_container.backend must be replaced
+-/+ resource "docker_container" "backend" {
+      + bridge                                      = (known after apply)
+      ~ command                                     = [
+          - "node",
+          - "src/server.js",
+        ] -> (known after apply)
+      + container_logs                              = (known after apply)
+      - cpu_shares                                  = 0 -> null
+      - dns                                         = [] -> null
+      - dns_opts                                    = [] -> null
+      - dns_search                                  = [] -> null
+      ~ entrypoint                                  = [
+          - "docker-entrypoint.sh",
+        ] -> (known after apply)
+      + exit_code                                   = (known after apply)
+      - group_add                                   = [] -> null
+      ~ hostname                                    = "cc8228638464" -> (known after apply)
+      ~ id                                          = "cc8228638464805a71336af76f516db3f9d7effb1c4d3074e2b93c3d54c9eb17" -> (known after apply)
+      ~ init                                        = false -> (known after apply)
+      ~ ipc_mode                                    = "private" -> (known after apply)
+      ~ log_driver                                  = "json-file" -> (known after apply)
+      - log_opts                                    = {} -> null
+      - max_retry_count                             = 0 -> null
+      - memory                                      = 0 -> null
+      - memory_swap                                 = 0 -> null
+        name                                        = "tf-taskflow-backend"
+      ~ network_data                                = [
+          - {
+              - gateway                   = "172.19.0.1"
+              - global_ipv6_prefix_length = 0
+              - ip_address                = "172.19.0.4"
+              - ip_prefix_length          = 16
+              - mac_address               = "16:e4:23:6a:43:28"
+              - network_name              = "tf-taskflow-net"
+                # (2 unchanged attributes hidden)
+            },
+        ] -> (known after apply)
+      - privileged                                  = false -> null
+      - publish_all_ports                           = false -> null
+      ~ runtime                                     = "runc" -> (known after apply)
+      ~ security_opts                               = [] -> (known after apply)
+      ~ shm_size                                    = 64 -> (known after apply)
+      + stop_signal                                 = (known after apply)
+      ~ stop_timeout                                = 0 -> (known after apply)
+      - storage_opts                                = {} -> null
+      - sysctls                                     = {} -> null
+      - tmpfs                                       = {} -> null
+      - user                                        = "node" -> null
+      - working_dir                                 = "/app" -> null
+        # (21 unchanged attributes hidden)
+
+      ~ healthcheck (known after apply)
+      - healthcheck {
+          - interval       = "10s" -> null
+          - retries        = 5 -> null
+          - start_interval = "0s" -> null
+          - start_period   = "20s" -> null
+          - test           = [
+              - "CMD-SHELL",
+              - "wget -qO- http://127.0.0.1:3000/health >/dev/null || exit 1",
+            ] -> null
+          - timeout        = "3s" -> null
+        }
+
+      - labels { # forces replacement
+          - label = "environment" -> null
+          - value = "lab3" -> null
+        }
+      + labels { # forces replacement
+          + label = "environment"
+          + value = "lab3-modified"
+        }
+
+      - networks_advanced { # forces replacement
+          - aliases      = [
+              - "backend",
+            ] -> null
+          - name         = "dc868e4a045e6699b3153b1fbab40c2635a3f6ba2f1bea8fa884951fcbfcb347" -> null
+            # (3 unchanged attributes hidden)
+        }
+      + networks_advanced { # forces replacement
+          + aliases      = [
+              + "backend",
+            ]
+          + name         = (known after apply)
+            # (3 unchanged attributes hidden)
+        }
+
+        # (4 unchanged blocks hidden)
+    }
+
+  # docker_container.frontend must be replaced
+-/+ resource "docker_container" "frontend" {
+      + bridge                                      = (known after apply)
+      ~ command                                     = [
+          - "nginx",
+          - "-g",
+          - "daemon off;",
+        ] -> (known after apply)
+      + container_logs                              = (known after apply)
+      - cpu_shares                                  = 0 -> null
+      - dns                                         = [] -> null
+      - dns_opts                                    = [] -> null
+      - dns_search                                  = [] -> null
+      ~ entrypoint                                  = [
+          - "/docker-entrypoint.sh",
+        ] -> (known after apply)
+      + exit_code                                   = (known after apply)
+      - group_add                                   = [] -> null
+      ~ hostname                                    = "5e5a93d49ff8" -> (known after apply)
+      ~ id                                          = "5e5a93d49ff80c7f5c471ecce59d4757648039656ad7db736249699d7a119502" -> (known after apply)
+      ~ init                                        = false -> (known after apply)
+      ~ ipc_mode                                    = "private" -> (known after apply)
+      ~ log_driver                                  = "json-file" -> (known after apply)
+      - log_opts                                    = {} -> null
+      - max_retry_count                             = 0 -> null
+      - memory                                      = 0 -> null
+      - memory_swap                                 = 0 -> null
+        name                                        = "tf-taskflow-frontend"
+      ~ network_data                                = [
+          - {
+              - gateway                   = "172.19.0.1"
+              - global_ipv6_prefix_length = 0
+              - ip_address                = "172.19.0.5"
+              - ip_prefix_length          = 16
+              - mac_address               = "b6:90:fd:58:e8:9f"
+              - network_name              = "tf-taskflow-net"
+                # (2 unchanged attributes hidden)
+            },
+        ] -> (known after apply)
+      - privileged                                  = false -> null
+      - publish_all_ports                           = false -> null
+      ~ runtime                                     = "runc" -> (known after apply)
+      ~ security_opts                               = [] -> (known after apply)
+      ~ shm_size                                    = 64 -> (known after apply)
+      ~ stop_signal                                 = "SIGQUIT" -> (known after apply)
+      ~ stop_timeout                                = 0 -> (known after apply)
+      - storage_opts                                = {} -> null
+      - sysctls                                     = {} -> null
+      - tmpfs                                       = {} -> null
+      - working_dir                                 = "/" -> null
+        # (22 unchanged attributes hidden)
+
+      ~ healthcheck (known after apply)
+      - healthcheck {
+          - interval       = "10s" -> null
+          - retries        = 3 -> null
+          - start_interval = "0s" -> null
+          - start_period   = "0s" -> null
+          - test           = [
+              - "CMD-SHELL",
+              - "wget -qO- http://127.0.0.1/ >/dev/null || exit 1",
+            ] -> null
+          - timeout        = "3s" -> null
+        }
+
+      - labels { # forces replacement
+          - label = "environment" -> null
+          - value = "lab3" -> null
+        }
+      + labels { # forces replacement
+          + label = "environment"
+          + value = "lab3-modified"
+        }
+
+      - networks_advanced { # forces replacement
+          - aliases      = [] -> null
+          - name         = "dc868e4a045e6699b3153b1fbab40c2635a3f6ba2f1bea8fa884951fcbfcb347" -> null
+            # (3 unchanged attributes hidden)
+        }
+      + networks_advanced { # forces replacement
+          + aliases      = []
+          + name         = (known after apply)
+            # (3 unchanged attributes hidden)
+        }
+
+        # (5 unchanged blocks hidden)
+    }
+
+  # docker_container.postgres must be replaced
+-/+ resource "docker_container" "postgres" {
+      + bridge                                      = (known after apply)
+      ~ command                                     = [
+          - "postgres",
+        ] -> (known after apply)
+      + container_logs                              = (known after apply)
+      - cpu_shares                                  = 0 -> null
+      - dns                                         = [] -> null
+      - dns_opts                                    = [] -> null
+      - dns_search                                  = [] -> null
+      ~ entrypoint                                  = [
+          - "docker-entrypoint.sh",
+        ] -> (known after apply)
+      + exit_code                                   = (known after apply)
+      - group_add                                   = [] -> null
+      ~ hostname                                    = "3798a1e12cb5" -> (known after apply)
+      ~ id                                          = "3798a1e12cb5063c194c46deec5958a785c5f9c620ae1040fb2ccea481e988f8" -> (known after apply)
+      ~ init                                        = false -> (known after apply)
+      ~ ipc_mode                                    = "private" -> (known after apply)
+      ~ log_driver                                  = "json-file" -> (known after apply)
+      - log_opts                                    = {} -> null
+      - max_retry_count                             = 0 -> null
+      - memory                                      = 0 -> null
+      - memory_swap                                 = 0 -> null
+        name                                        = "tf-taskflow-postgres"
+      ~ network_data                                = [
+          - {
+              - gateway                   = "172.19.0.1"
+              - global_ipv6_prefix_length = 0
+              - ip_address                = "172.19.0.2"
+              - ip_prefix_length          = 16
+              - mac_address               = "ce:fd:43:ab:bb:44"
+              - network_name              = "tf-taskflow-net"
+                # (2 unchanged attributes hidden)
+            },
+        ] -> (known after apply)
+      - privileged                                  = false -> null
+      - publish_all_ports                           = false -> null
+      ~ runtime                                     = "runc" -> (known after apply)
+      ~ security_opts                               = [] -> (known after apply)
+      ~ shm_size                                    = 64 -> (known after apply)
+      ~ stop_signal                                 = "SIGINT" -> (known after apply)
+      ~ stop_timeout                                = 0 -> (known after apply)
+      - storage_opts                                = {} -> null
+      - sysctls                                     = {} -> null
+      - tmpfs                                       = {} -> null
+      - working_dir                                 = "/" -> null
+        # (22 unchanged attributes hidden)
+
+      ~ healthcheck (known after apply)
+
+      - labels { # forces replacement
+          - label = "environment" -> null
+          - value = "lab3" -> null
+        }
+      + labels { # forces replacement
+          + label = "environment"
+          + value = "lab3-modified"
+        }
+
+      - networks_advanced { # forces replacement
+          - aliases      = [
+              - "postgres",
+            ] -> null
+          - name         = "dc868e4a045e6699b3153b1fbab40c2635a3f6ba2f1bea8fa884951fcbfcb347" -> null
+            # (3 unchanged attributes hidden)
+        }
+      + networks_advanced { # forces replacement
+          + aliases      = [
+              + "postgres",
+            ]
+          + name         = (known after apply)
+            # (3 unchanged attributes hidden)
+        }
+
+        # (5 unchanged blocks hidden)
+    }
+
+  # docker_container.redis must be replaced
+-/+ resource "docker_container" "redis" {
+      + bridge                                      = (known after apply)
+      ~ command                                     = [
+          - "redis-server",
+        ] -> (known after apply)
+      + container_logs                              = (known after apply)
+      - cpu_shares                                  = 0 -> null
+      - dns                                         = [] -> null
+      - dns_opts                                    = [] -> null
+      - dns_search                                  = [] -> null
+      ~ entrypoint                                  = [
+          - "docker-entrypoint.sh",
+        ] -> (known after apply)
+      ~ env                                         = [] -> (known after apply)
+      + exit_code                                   = (known after apply)
+      - group_add                                   = [] -> null
+      ~ hostname                                    = "10469ed13327" -> (known after apply)
+      ~ id                                          = "10469ed1332798483096e1d5de578f5b6113c21c2bdc3b3ccf98a87fe68cc721" -> (known after apply)
+      ~ init                                        = false -> (known after apply)
+      ~ ipc_mode                                    = "private" -> (known after apply)
+      ~ log_driver                                  = "json-file" -> (known after apply)
+      - log_opts                                    = {} -> null
+      - max_retry_count                             = 0 -> null
+      - memory                                      = 0 -> null
+      - memory_swap                                 = 0 -> null
+        name                                        = "tf-taskflow-redis"
+      ~ network_data                                = [
+          - {
+              - gateway                   = "172.19.0.1"
+              - global_ipv6_prefix_length = 0
+              - ip_address                = "172.19.0.3"
+              - ip_prefix_length          = 16
+              - mac_address               = "9a:66:12:f0:6d:ad"
+              - network_name              = "tf-taskflow-net"
+                # (2 unchanged attributes hidden)
+            },
+        ] -> (known after apply)
+      - privileged                                  = false -> null
+      - publish_all_ports                           = false -> null
+      ~ runtime                                     = "runc" -> (known after apply)
+      ~ security_opts                               = [] -> (known after apply)
+      ~ shm_size                                    = 64 -> (known after apply)
+      + stop_signal                                 = (known after apply)
+      ~ stop_timeout                                = 0 -> (known after apply)
+      - storage_opts                                = {} -> null
+      - sysctls                                     = {} -> null
+      - tmpfs                                       = {} -> null
+      - working_dir                                 = "/data" -> null
+        # (21 unchanged attributes hidden)
+
+      ~ healthcheck (known after apply)
+
+      - labels { # forces replacement
+          - label = "environment" -> null
+          - value = "lab3" -> null
+        }
+      + labels { # forces replacement
+          + label = "environment"
+          + value = "lab3-modified"
+        }
+
+      - networks_advanced { # forces replacement
+          - aliases      = [
+              - "redis",
+            ] -> null
+          - name         = "dc868e4a045e6699b3153b1fbab40c2635a3f6ba2f1bea8fa884951fcbfcb347" -> null
+            # (3 unchanged attributes hidden)
+        }
+      + networks_advanced { # forces replacement
+          + aliases      = [
+              + "redis",
+            ]
+          + name         = (known after apply)
+            # (3 unchanged attributes hidden)
+        }
+
+        # (4 unchanged blocks hidden)
+    }
+
+  # docker_network.app_net must be replaced
+-/+ resource "docker_network" "app_net" {
+      - attachable   = false -> null
+      ~ id           = "dc868e4a045e6699b3153b1fbab40c2635a3f6ba2f1bea8fa884951fcbfcb347" -> (known after apply)
+      - ingress      = false -> null
+      ~ internal     = false -> (known after apply)
+      - ipam_options = {} -> null
+      - ipv6         = false -> null
+        name         = "tf-taskflow-net"
+      ~ options      = {
+          - "com.docker.network.enable_ipv4" = "true"
+          - "com.docker.network.enable_ipv6" = "false"
+        } -> (known after apply)
+      ~ scope        = "local" -> (known after apply)
+        # (2 unchanged attributes hidden)
+
+      ~ ipam_config (known after apply)
+      - ipam_config {
+          - aux_address = {} -> null
+          - gateway     = "172.19.0.1" -> null
+          - subnet      = "172.19.0.0/16" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - labels { # forces replacement
+          - label = "environment" -> null
+          - value = "lab3" -> null
+        }
+      + labels { # forces replacement
+          + label = "environment"
+          + value = "lab3-modified"
+        }
+
+        # (3 unchanged blocks hidden)
+    }
+
+Plan: 5 to add, 0 to change, 5 to destroy.
+
+Changes to Outputs:
+  ~ container_ids   = {
+      ~ backend  = "cc8228638464805a71336af76f516db3f9d7effb1c4d3074e2b93c3d54c9eb17" -> (known after apply)
+      ~ frontend = "5e5a93d49ff80c7f5c471ecce59d4757648039656ad7db736249699d7a119502" -> (known after apply)
+      ~ postgres = "3798a1e12cb5063c194c46deec5958a785c5f9c620ae1040fb2ccea481e988f8" -> (known after apply)
+      ~ redis    = "10469ed1332798483096e1d5de578f5b6113c21c2bdc3b3ccf98a87fe68cc721" -> (known after apply)
+    }
+docker_container.frontend: Destroying... [id=5e5a93d49ff80c7f5c471ecce59d4757648039656ad7db736249699d7a119502]
+docker_container.frontend: Destruction complete after 0s
+docker_container.backend: Destroying... [id=cc8228638464805a71336af76f516db3f9d7effb1c4d3074e2b93c3d54c9eb17]
+docker_container.backend: Destruction complete after 0s
+docker_container.redis: Destroying... [id=10469ed1332798483096e1d5de578f5b6113c21c2bdc3b3ccf98a87fe68cc721]
+docker_container.postgres: Destroying... [id=3798a1e12cb5063c194c46deec5958a785c5f9c620ae1040fb2ccea481e988f8]
+docker_container.redis: Destruction complete after 0s
+docker_container.postgres: Destruction complete after 0s
+docker_network.app_net: Destroying... [id=dc868e4a045e6699b3153b1fbab40c2635a3f6ba2f1bea8fa884951fcbfcb347]
+docker_network.app_net: Destruction complete after 3s
+docker_network.app_net: Creating...
+docker_network.app_net: Creation complete after 2s [id=dabe8a26bed6e376a863333f7825e2874602a289b35704d13387fbe88fc0bec2]
+docker_container.redis: Creating...
+docker_container.postgres: Creating...
+docker_container.postgres: Creation complete after 0s [id=3ce64e06f57960d7a849c7308485a2f585ba6503e4235ea869e4e3442e6b4fcb]
+docker_container.redis: Creation complete after 0s [id=de4d650b7678df21cd128e43a3d20dbdd663eeb3fbf389854a05ae531c92cb30]
+docker_container.backend: Creating...
+docker_container.backend: Creation complete after 1s [id=d16cb1c3c611ce7b16431208b758dd7e66a5e636aef48bf3c85906c13669c414]
+docker_container.frontend: Creating...
+docker_container.frontend: Creation complete after 0s [id=84235164b72cead3b8a2baa4312b7bffbb9c318e27742f80507a7f902af9dc2e]
+
+Apply complete! Resources: 5 added, 0 changed, 5 destroyed.
+
+Outputs:
+
+app_url = "http://localhost:8090"
+container_ids = {
+  "backend" = "d16cb1c3c611ce7b16431208b758dd7e66a5e636aef48bf3c85906c13669c414"
+  "frontend" = "84235164b72cead3b8a2baa4312b7bffbb9c318e27742f80507a7f902af9dc2e"
+  "postgres" = "3ce64e06f57960d7a849c7308485a2f585ba6503e4235ea869e4e3442e6b4fcb"
+  "redis" = "de4d650b7678df21cd128e43a3d20dbdd663eeb3fbf389854a05ae531c92cb30"
+}
+health_endpoint = "http://localhost:8090/health"
+network_name = "tf-taskflow-net"

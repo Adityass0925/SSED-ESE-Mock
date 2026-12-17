@@ -1,0 +1,6 @@
+deleting ssed-frontend-8544b69b8b-5f9pd
+pod "ssed-frontend-8544b69b8b-5f9pd" deleted from default namespace
+NAME                             READY   STATUS    RESTARTS   AGE
+ssed-frontend-8544b69b8b-2wjpf   1/1     Running   0          8s
+ssed-frontend-8544b69b8b-5h42d   1/1     Running   0          26s
+ssed-frontend-8544b69b8b-vqtk8   1/1     Running   0          26s

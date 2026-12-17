@@ -1,0 +1,8 @@
+  [PASS] TC4.1  ( 2/ 2 pts |   557ms) K8s YAML manifests contain Deployment, Service & core fields
+  [PASS] TC4.2  ( 2/ 2 pts |  1003ms) Server-side dry-run passes against Kubernetes API server
+  [PASS] TC4.3  ( 3/ 3 pts |   553ms) Deployment meets min replicas with 0 unavailable Pods
+  [PASS] TC4.4  ( 3/ 3 pts |   555ms) All selector-matched Pods are Running and Ready
+  [PASS] TC4.5  ( 3/ 3 pts |   781ms) Service exposes Pods via valid type & ready Endpoint IPs
+  [PASS] TC4.6  ( 4/ 4 pts |  3529ms) Chaos test: Pod deletion triggers self-healing with new UID
+  [PASS] TC4.7  ( 3/ 3 pts |  1012ms) Live HTTP traffic succeeds through Kubernetes Service
+  Score  : 20 / 20 points (100%)

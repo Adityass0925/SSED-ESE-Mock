@@ -1,0 +1,6 @@
+  [PASS] TC2.1  ( 2/ 2 pts |   356ms) Image references follow registry + SemVer tagging convention
+  [PASS] TC2.2  ( 3/ 3 pts |   323ms) OCI manifests pullable from container registry
+  [PASS] TC2.3  ( 3/ 3 pts |   355ms) VM endpoint returns healthy HTTP response
+  [PASS] TC2.4  ( 2/ 2 pts | 12590ms) VM firewall blocks restricted backend/database ports
+  [PASS] TC2.5  ( 2/ 2 pts |   765ms) VM SSH audit confirms published registry containers
+  Score  : 12 / 12 points (100%)

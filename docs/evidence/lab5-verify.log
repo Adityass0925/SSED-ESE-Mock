@@ -1,0 +1,7 @@
+  [PASS] TC5.1  ( 2/ 2 pts |   354ms) Helm chart layout valid & passes 'helm lint --strict'
+  [PASS] TC5.2  ( 4/ 4 pts |   575ms) Anti-hardcoding: --set overrides dynamically render templates
+  [PASS] TC5.3  ( 3/ 3 pts | 13434ms) Lifecycle [1/4]: Install v1 in sandbox creates Revision 1
+  [PASS] TC5.4  ( 3/ 3 pts |  7964ms) Lifecycle [2/4]: Atomic upgrade to v2 creates Revision 2
+  [PASS] TC5.5  ( 3/ 3 pts |  9350ms) Lifecycle [3/4]: Rollback to v1 creates monotonic Revision 3
+  [PASS] TC5.6  ( 3/ 3 pts |  1995ms) Lifecycle [4/4]: Uninstall cleanly removes all K8s orphans
+  Score  : 18 / 18 points (100%)

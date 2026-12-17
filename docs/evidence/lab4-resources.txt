@@ -1,0 +1,21 @@
+NAME                            READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                               SELECTOR
+deployment.apps/postgres        1/1     1            1           13s   postgres     postgres:16-alpine                   app=postgres
+deployment.apps/redis           1/1     1            1           13s   redis        redis:7-alpine                       app=redis
+deployment.apps/ssed-backend    2/2     2            2           12s   backend      localhost:5000/ssed-backend:1.0.0    app=ssed-backend,tier=api
+deployment.apps/ssed-frontend   3/3     3            3           12s   frontend     localhost:5000/ssed-frontend:1.0.0   app=ssed-frontend,tier=web
+
+NAME                                 READY   STATUS    RESTARTS   AGE   IP           NODE   NOMINATED NODE   READINESS GATES
+pod/postgres-78f44ddb64-m5scv        1/1     Running   0          13s   10.244.0.3   ssed   <none>           <none>
+pod/redis-6b99dd646d-vj69r           1/1     Running   0          12s   10.244.0.4   ssed   <none>           <none>
+pod/ssed-backend-6669b56c58-k25k4    1/1     Running   0          12s   10.244.0.5   ssed   <none>           <none>
+pod/ssed-backend-6669b56c58-qsq85    1/1     Running   0          12s   10.244.0.6   ssed   <none>           <none>
+pod/ssed-frontend-8544b69b8b-5f9pd   1/1     Running   0          12s   10.244.0.7   ssed   <none>           <none>
+pod/ssed-frontend-8544b69b8b-5h42d   1/1     Running   0          12s   10.244.0.9   ssed   <none>           <none>
+pod/ssed-frontend-8544b69b8b-vqtk8   1/1     Running   0          12s   10.244.0.8   ssed   <none>           <none>
+
+NAME                        TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE   SELECTOR
+service/kubernetes          ClusterIP   10.96.0.1        <none>        443/TCP        59s   <none>
+service/postgres            ClusterIP   10.100.172.83    <none>        5432/TCP       13s   app=postgres
+service/redis               ClusterIP   10.104.204.113   <none>        6379/TCP       13s   app=redis
+service/ssed-backend-svc    ClusterIP   10.111.121.90    <none>        3000/TCP       12s   app=ssed-backend,tier=api
+service/ssed-frontend-svc   NodePort    10.97.197.10     <none>        80:30080/TCP   12s   app=ssed-frontend,tier=web

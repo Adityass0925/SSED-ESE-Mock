@@ -1,0 +1,65 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ssed-backend
+  labels:
+    app: ssed-backend
+    tier: api
+    app.kubernetes.io/part-of: taskflow
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ssed-backend
+      tier: api
+  template:
+    metadata:
+      labels:
+        app: ssed-backend
+        tier: api
+        app.kubernetes.io/part-of: taskflow
+    spec:
+      containers:
+        - name: backend
+          image: localhost:5000/ssed-backend:1.0.0
+          imagePullPolicy: IfNotPresent      # image loaded with `minikube image load`
+          ports:
+            - name: http
+              containerPort: 3000
+          env:
+            - name: PORT
+              value: "3000"
+          envFrom:
+            - secretRef:
+                name: taskflow-secrets
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            tcpSocket:
+              port: http
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { cpu: 500m, memory: 256Mi }
+---
+# Internal-only API endpoint used by the frontend Nginx
+apiVersion: v1
+kind: Service
+metadata:
+  name: ssed-backend-svc
+  labels:
+    app: ssed-backend
+spec:
+  type: ClusterIP
+  selector:
+    app: ssed-backend
+    tier: api
+  ports:
+    - name: http
+      port: 3000
+      targetPort: http
